@@ -3,12 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BengkelController;
+use App\Http\Controllers\WilayahController;
 
 // Route Guest (Hanya bisa diakses kalau BELUM login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 });
+
+// Rute halaman baru untuk menampilkan daftar wilayah
+Route::get('/wilayah', [WilayahController::class, 'index'])->name('wilayah.index');
 
 // Route Auth (Hanya bisa diakses kalau SUDAH login)
 Route::middleware('auth')->group(function () {
