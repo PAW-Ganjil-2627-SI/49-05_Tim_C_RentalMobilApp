@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PaketRentalController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CuacaController;
 
 
 Route::get('/', [PaketRentalController::class, 'index'])->name('paket.index');
@@ -14,6 +15,7 @@ Route::middleware('guest')->group(function () {
 });
 
 
+Route::get('/cuaca', [CuacaController::class, 'index'])->name('cuaca.index');
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
