@@ -16,7 +16,7 @@
         </tr>
         @foreach ($prakiraan as $item)
             <tr>
-                <td>{{ $item['datetime'] }}</td>
+                <td>{{ \Carbon\Carbon::parse($item['datetime'])->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</td>
                 <td>{{ $item['t'] }}</td>
                 <td>{{ $item['weather_desc'] ?? '-' }}</td>
                 <td>{{ $item['hu'] ?? '-' }}</td>
