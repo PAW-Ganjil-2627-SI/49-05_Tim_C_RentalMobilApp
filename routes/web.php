@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BengkelController;
+use App\Http\Controllers\CuacaController;
 use App\Http\Controllers\WilayahController;
 
 // Route Guest (Hanya bisa diakses kalau BELUM login)
@@ -13,6 +14,9 @@ Route::middleware('guest')->group(function () {
 
 // Rute halaman baru untuk menampilkan daftar wilayah
 Route::get('/wilayah', [WilayahController::class, 'index'])->name('wilayah.index');
+
+// Rute halaman cuaca dengan API BMKG
+Route::get('/cuaca', [CuacaController::class, 'index'])->name('cuaca.index');
 
 // Route Auth (Hanya bisa diakses kalau SUDAH login)
 Route::middleware('auth')->group(function () {
