@@ -4,6 +4,7 @@ use App\Http\Controllers\ArmadaKendaraanController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KursController;
 
 
 Route::get('/tes-koneksi', function () {
@@ -15,9 +16,9 @@ Route::get('/tes-koneksi', function () {
 
         if (!DB::table('users')->where('username', 'petugas')->exists()) {
             DB::table('users')->insert([
-                'username'   => 'petugas',
-                'password'   => \Illuminate\Support\Facades\Hash::make('petugas123'),
-                'role'       => 'petugas',
+                'username' => 'petugas',
+                'password' => \Illuminate\Support\Facades\Hash::make('petugas123'),
+                'role' => 'petugas',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -65,3 +66,5 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->can('delete', 'kendaraan');
 });
+
+Route::get('/kurs', [KursController::class, 'index'])->name('kurs.index');
