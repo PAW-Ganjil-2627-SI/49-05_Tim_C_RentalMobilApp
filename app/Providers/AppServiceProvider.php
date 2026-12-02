@@ -23,5 +23,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('manage-bengkel', fn (User $user) => $user->hasRole('admin', 'manager'));
         Gate::define('manage-users', fn (User $user) => $user->hasRole('admin'));
+         Gate::define('tambah-paket', fn (User $user) => $user->hasRole('admin'));
     }
 }
