@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BengkelController;
 use App\Http\Controllers\CuacaController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
 
 // Route Guest (Hanya bisa diakses kalau BELUM login)
@@ -28,6 +30,19 @@ Route::middleware('auth')->group(function () {
 
     // Rute yang bisa diakses semua role (Admin, Manager, Karyawan, User)
     Route::get('/bengkel', [BengkelController::class, 'index'])->name('bengkel.index');
+
+    // Rute Profil & Update Password (Semua user yang login)
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    // Rute Manajemen User (Hanya Admin)
+    Route::middleware('role:admin')->can('manage-users')->group(function () {
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    });
 
     // Rute Pengelolaan (Dilindungi Middleware role:admin,manager + Gate + Policy)
     Route::middleware('role:admin,manager')->group(function () {

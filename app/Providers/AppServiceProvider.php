@@ -22,5 +22,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('manage-bengkel', fn (User $user) => $user->hasRole('admin', 'manager'));
+        Gate::define('manage-users', fn (User $user) => $user->hasRole('admin'));
     }
 }
