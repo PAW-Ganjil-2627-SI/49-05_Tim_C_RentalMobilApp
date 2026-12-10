@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') — Rental Car Hub</title>
+    <title>
+        @hasSection('title')
+            @yield('title') — Rental Car Hub
+        @else
+            Dashboard Rental Hub
+        @endif
+    </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -121,9 +127,9 @@
                     <nav class="space-y-1">
                         @auth
                             <a href="{{ route('bengkel.index') }}"
-                               class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.index') ? 'active' : '' }}">
+                               class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.*') ? 'active' : '' }}">
                                 <span class="flex items-center gap-2.5 min-w-0">
-                                    <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('bengkel.index') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('bengkel.*') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
                                     </svg>
                                     <span class="whitespace-nowrap">Dashboard Bengkel</span>
@@ -144,41 +150,15 @@
                         </a>
 
                         <a href="{{ route('kendaraan.daftar') }}"
-                           class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'active' : '' }}">
+                           class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}">
                             <span class="flex items-center gap-2.5 min-w-0">
-                                <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('kendaraan.*') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l2-4.5A1.5 1.5 0 018.4 5.5h7.2a1.5 1.5 0 011.4 1l2 4.5M3 12.5C3 11.67 3.67 11 4.5 11h15c.83 0 1.5.67 1.5 1.5v4h-2V18a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1.5H8V18a1 1 0 01-1 1H6a1 1 0 01-1-1v-1.5H3v-4z"/>
                                 </svg>
                                 <span class="whitespace-nowrap">Dashboard Armada</span>
                             </span>
                             <span class="w-[48px] text-center py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold shrink-0">MOBIL</span>
                         </a>
-
-                        @auth
-                            @can('manage-bengkel')
-                                <a href="{{ route('bengkel.create') }}"
-                                   class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.create', 'bengkel.edit') ? 'active' : '' }}">
-                                    <span class="flex items-center gap-3">
-                                        <svg class="w-[17px] h-[17px] {{ request()->routeIs('bengkel.create', 'bengkel.edit') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                        </svg>
-                                        <span>{{ request()->routeIs('bengkel.edit') ? 'Edit Bengkel' : 'Tambah Bengkel' }}</span>
-                                    </span>
-                                </a>
-                            @endcan
-                        @endauth
-
-                        @can('tambah-kendaraan')
-                            <a href="{{ route('kendaraan.create') }}"
-                               class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.create') ? 'active' : '' }}">
-                                <span class="flex items-center gap-3">
-                                    <svg class="w-[17px] h-[17px] {{ request()->routeIs('kendaraan.create') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                                    </svg>
-                                    <span>Tambah Kendaraan</span>
-                                </span>
-                            </a>
-                        @endcan
                     </nav>
                 </div>
 
@@ -295,17 +275,29 @@
                         @endauth
                     </p>
                     @auth
-                        @can('manage-bengkel')
-                            <a href="{{ route('bengkel.create') }}"
-                               class="block w-full text-center py-2 rounded-full bg-[#198C56] hover:bg-[#22A466] text-white text-[11px] font-bold transition">
-                                + Input Bengkel
-                            </a>
-                        @else
-                            <a href="{{ route('cuaca.index') }}"
-                               class="block w-full text-center py-2 rounded-full bg-[#198C56] hover:bg-[#22A466] text-white text-[11px] font-bold transition">
-                                Pantau Cuaca
-                            </a>
-                        @endcan
+                        @php
+                            if (request()->routeIs('paket.*')) {
+                                $quickAction = auth()->user()->can('tambah-paket')
+                                    ? ['url' => route('paket.create'), 'label' => '+ Tambah Paket']
+                                    : ['url' => route('kendaraan.daftar'), 'label' => 'Lihat Armada'];
+                            } elseif (request()->routeIs('kendaraan.*')) {
+                                $quickAction = auth()->user()->can('tambah-kendaraan')
+                                    ? ['url' => route('kendaraan.create'), 'label' => '+ Tambah Kendaraan']
+                                    : ['url' => route('paket.index'), 'label' => 'Lihat Paket Rental'];
+                            } elseif (request()->routeIs('bengkel.*')) {
+                                $quickAction = auth()->user()->can('manage-bengkel')
+                                    ? ['url' => route('bengkel.create'), 'label' => '+ Tambah Bengkel']
+                                    : ['url' => route('cuaca.index'), 'label' => 'Pantau Cuaca'];
+                            } elseif (request()->routeIs('profile.*')) {
+                                $quickAction = ['url' => route('cuaca.index'), 'label' => 'Pantau Cuaca'];
+                            } else {
+                                $quickAction = ['url' => route('profile.edit'), 'label' => 'Kelola Profil'];
+                            }
+                        @endphp
+                        <a href="{{ $quickAction['url'] }}"
+                           class="block w-full text-center py-2 rounded-full bg-[#198C56] hover:bg-[#22A466] text-white text-[11px] font-bold transition">
+                            {{ $quickAction['label'] }}
+                        </a>
                     @else
                         <a href="{{ route('login') }}"
                            class="block w-full text-center py-2 rounded-full bg-[#198C56] hover:bg-[#22A466] text-white text-[11px] font-bold transition">

@@ -1,6 +1,5 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Bengkel Mitra')
 @section('search-placeholder', 'Cari bengkel, alamat, layanan, atau telepon...')
 
 @section('content')
