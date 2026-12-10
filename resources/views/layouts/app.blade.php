@@ -96,7 +96,7 @@
 
         <!-- Left Sidebar (Full height on left, matching Donezo) -->
         <aside id="app-sidebar"
-               class="fixed lg:static inset-y-0 left-0 z-40 w-[240px] shrink-0 bg-[#F7F8F7] border-r border-[#EAECEB] flex flex-col justify-between py-6 px-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+               class="fixed lg:static inset-y-0 left-0 z-40 w-[264px] shrink-0 bg-[#F7F8F7] border-r border-[#EAECEB] flex flex-col justify-between py-6 px-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
 
             <div>
                 <!-- Brand Logo -->
@@ -121,26 +121,37 @@
                     <nav class="space-y-1">
                         @auth
                             <a href="{{ route('bengkel.index') }}"
-                               class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.index') ? 'active' : '' }}">
-                                <span class="flex items-center gap-3">
-                                    <svg class="w-[17px] h-[17px] {{ request()->routeIs('bengkel.index') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                               class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.index') ? 'active' : '' }}">
+                                <span class="flex items-center gap-2.5 min-w-0">
+                                    <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('bengkel.index') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
                                     </svg>
-                                    <span>Dashboard</span>
+                                    <span class="whitespace-nowrap">Dashboard Bengkel</span>
                                 </span>
-                                <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">BENGKEL</span>
+                                <span class="w-[48px] text-center py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold shrink-0">MITRA</span>
                             </a>
                         @endauth
 
                         <a href="{{ route('paket.index') }}"
-                           class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('paket.*') ? 'active' : '' }}">
-                            <span class="flex items-center gap-3">
-                                <svg class="w-[17px] h-[17px] {{ request()->routeIs('paket.*') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                           class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('paket.*') ? 'active' : '' }}">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('paket.*') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
-                                <span>Dashboard Paket</span>
+                                <span class="whitespace-nowrap">Dashboard Paket</span>
                             </span>
-                            <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">RENTAL</span>
+                            <span class="w-[48px] text-center py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold shrink-0">RENTAL</span>
+                        </a>
+
+                        <a href="{{ route('kendaraan.daftar') }}"
+                           class="sidebar-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'active' : '' }}">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <svg class="w-[17px] h-[17px] shrink-0 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l2-4.5A1.5 1.5 0 018.4 5.5h7.2a1.5 1.5 0 011.4 1l2 4.5M3 12.5C3 11.67 3.67 11 4.5 11h15c.83 0 1.5.67 1.5 1.5v4h-2V18a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1.5H8V18a1 1 0 01-1 1H6a1 1 0 01-1-1v-1.5H3v-4z"/>
+                                </svg>
+                                <span class="whitespace-nowrap">Dashboard Armada</span>
+                            </span>
+                            <span class="w-[48px] text-center py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold shrink-0">MOBIL</span>
                         </a>
 
                         @auth
@@ -156,16 +167,6 @@
                                 </a>
                             @endcan
                         @endauth
-
-                        <a href="{{ route('kendaraan.daftar') }}"
-                           class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'active' : '' }}">
-                            <span class="flex items-center gap-3">
-                                <svg class="w-[17px] h-[17px] {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l2-4.5A1.5 1.5 0 018.4 5.5h7.2a1.5 1.5 0 011.4 1l2 4.5M3 12.5C3 11.67 3.67 11 4.5 11h15c.83 0 1.5.67 1.5 1.5v4h-2V18a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1.5H8V18a1 1 0 01-1 1H6a1 1 0 01-1-1v-1.5H3v-4z"/>
-                                </svg>
-                                <span>Armada Kendaraan</span>
-                            </span>
-                        </a>
 
                         @can('tambah-kendaraan')
                             <a href="{{ route('kendaraan.create') }}"
