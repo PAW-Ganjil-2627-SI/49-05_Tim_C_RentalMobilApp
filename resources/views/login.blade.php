@@ -60,6 +60,10 @@
                        class="px-3.5 py-1.5 rounded-full bg-[#198C56] hover:bg-[#22A466] text-white text-xs font-semibold transition">
                         Prakiraan Cuaca &rarr;
                     </a>
+                    <a href="{{ route('kurs.index') }}"
+                       class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+                        Kurs Mata Uang &rarr;
+                    </a>
                 </div>
             </div>
         </div>

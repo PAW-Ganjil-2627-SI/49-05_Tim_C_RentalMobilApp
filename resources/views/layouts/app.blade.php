@@ -156,6 +156,28 @@
                                 </a>
                             @endcan
                         @endauth
+
+                        <a href="{{ route('kendaraan.daftar') }}"
+                           class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'active' : '' }}">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-[17px] h-[17px] {{ request()->routeIs('kendaraan.daftar', 'kendaraan.edit') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l2-4.5A1.5 1.5 0 018.4 5.5h7.2a1.5 1.5 0 011.4 1l2 4.5M3 12.5C3 11.67 3.67 11 4.5 11h15c.83 0 1.5.67 1.5 1.5v4h-2V18a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1.5H8V18a1 1 0 01-1 1H6a1 1 0 01-1-1v-1.5H3v-4z"/>
+                                </svg>
+                                <span>Armada Kendaraan</span>
+                            </span>
+                        </a>
+
+                        @can('tambah-kendaraan')
+                            <a href="{{ route('kendaraan.create') }}"
+                               class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kendaraan.create') ? 'active' : '' }}">
+                                <span class="flex items-center gap-3">
+                                    <svg class="w-[17px] h-[17px] {{ request()->routeIs('kendaraan.create') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    <span>Tambah Kendaraan</span>
+                                </span>
+                            </a>
+                        @endcan
                     </nav>
                 </div>
 
@@ -183,6 +205,17 @@
                                 <span>Prakiraan Cuaca</span>
                             </span>
                             <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">BMKG</span>
+                        </a>
+
+                        <a href="{{ route('kurs.index') }}"
+                           class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('kurs.index') ? 'active' : '' }}">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-[17px] h-[17px] {{ request()->routeIs('kurs.index') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>Kurs Mata Uang</span>
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">FX</span>
                         </a>
                     </nav>
                 </div>
@@ -325,6 +358,14 @@
                        class="w-9 h-9 rounded-full bg-white border border-[#EAECEB] hover:border-[#115E3B]/40 flex items-center justify-center text-[#4B5563] hover:text-[#115E3B] transition {{ request()->routeIs('cuaca.index') ? 'ring-2 ring-[#115E3B]/25 text-[#115E3B]' : '' }}">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Separate Kurs Shortcut -->
+                    <a href="{{ route('kurs.index') }}" title="Kurs Mata Uang"
+                       class="w-9 h-9 rounded-full bg-white border border-[#EAECEB] hover:border-[#115E3B]/40 flex items-center justify-center text-[#4B5563] hover:text-[#115E3B] transition {{ request()->routeIs('kurs.index') ? 'ring-2 ring-[#115E3B]/25 text-[#115E3B]' : '' }}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </a>
 

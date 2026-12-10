@@ -1,9 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArmadaKendaraanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BengkelController;
 use App\Http\Controllers\CuacaController;
+use App\Http\Controllers\KursController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
@@ -20,6 +22,12 @@ Route::get('/wilayah', [WilayahController::class, 'index'])->name('wilayah.index
 
 // Rute halaman cuaca dengan API BMKG
 Route::get('/cuaca', [CuacaController::class, 'index'])->name('cuaca.index');
+
+// Rute halaman kurs mata uang dengan API Frankfurter
+Route::get('/kurs', [KursController::class, 'index'])->name('kurs.index');
+
+// Rute publik daftar armada kendaraan
+Route::get('/daftar-kendaraan', [ArmadaKendaraanController::class, 'daftar'])->name('kendaraan.daftar');
 
 // Route Auth (Hanya bisa diakses kalau SUDAH login)
 Route::middleware('auth')->group(function () {
@@ -68,8 +76,29 @@ Route::middleware('auth')->group(function () {
             ->can('delete', 'bengkel')
             ->name('bengkel.destroy');
     });
+    // Rute Pengelolaan Armada Kendaraan
+    Route::middleware('role:admin,manager,petugas')->group(function () {
+        Route::get('/kendaraan/tambah', [ArmadaKendaraanController::class, 'index'])
+            ->can('tambah-kendaraan')
+            ->name('kendaraan.create');
+        Route::post('/kendaraan', [ArmadaKendaraanController::class, 'store'])
+            ->can('tambah-kendaraan')
+            ->name('kendaraan.store');
+        Route::get('/kendaraan/{kendaraan}/edit', [ArmadaKendaraanController::class, 'edit'])
+            ->can('update', 'kendaraan')
+            ->name('kendaraan.edit');
+        Route::put('/kendaraan/{kendaraan}', [ArmadaKendaraanController::class, 'update'])
+            ->can('update', 'kendaraan')
+            ->name('kendaraan.update');
+    });
+
+    Route::delete('/kendaraan/{kendaraan}', [ArmadaKendaraanController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->can('delete', 'kendaraan')
+        ->name('kendaraan.destroy');
 });
-//  Modul Paket Rental (Naila) 
+
+// Modul Paket Rental (Naila)
 Route::get('/paket', [PaketRentalController::class, 'index'])->name('paket.index');
 
 Route::middleware('auth')->group(function () {
