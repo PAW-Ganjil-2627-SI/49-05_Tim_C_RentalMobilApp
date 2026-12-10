@@ -9,6 +9,7 @@ use App\Http\Controllers\KursController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
+use App\Http\Controllers\PaketRentalController;
 
 // Route Guest (Hanya bisa diakses kalau BELUM login)
 Route::middleware('guest')->group(function () {
@@ -75,7 +76,6 @@ Route::middleware('auth')->group(function () {
             ->can('delete', 'bengkel')
             ->name('bengkel.destroy');
     });
-
     // Rute Pengelolaan Armada Kendaraan
     Route::middleware('role:admin,manager,petugas')->group(function () {
         Route::get('/kendaraan/tambah', [ArmadaKendaraanController::class, 'index'])
@@ -96,4 +96,27 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->can('delete', 'kendaraan')
         ->name('kendaraan.destroy');
+});
+
+// Modul Paket Rental (Naila)
+Route::get('/paket', [PaketRentalController::class, 'index'])->name('paket.index');
+
+Route::middleware('auth')->group(function () {
+    // Tambah: hanya yang lolos Gate 'tambah-paket' (admin)
+    Route::get('/paket/tambah', [PaketRentalController::class, 'create'])
+        ->can('tambah-paket')->name('paket.create');
+    Route::post('/paket', [PaketRentalController::class, 'store'])
+        ->can('tambah-paket')->name('paket.store');
+
+    // Edit & update: admin dan manager, dibatasi Policy per data
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/paket/{paket}/edit', [PaketRentalController::class, 'edit'])
+            ->can('update', 'paket')->name('paket.edit');
+        Route::put('/paket/{paket}', [PaketRentalController::class, 'update'])
+            ->can('update', 'paket')->name('paket.update');
+    });
+
+    // Hapus: hanya admin
+    Route::delete('/paket/{paket}', [PaketRentalController::class, 'destroy'])
+        ->middleware('role:admin')->can('delete', 'paket')->name('paket.destroy');
 });

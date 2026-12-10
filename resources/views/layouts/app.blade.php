@@ -128,8 +128,22 @@
                                     </svg>
                                     <span>Dashboard</span>
                                 </span>
+                                <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">BENGKEL</span>
                             </a>
+                        @endauth
 
+                        <a href="{{ route('paket.index') }}"
+                           class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('paket.*') ? 'active' : '' }}">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-[17px] h-[17px] {{ request()->routeIs('paket.*') ? 'text-[#115E3B]' : 'text-[#9CA3AF]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span>Dashboard Paket</span>
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-[#E7F3EC] text-[#115E3B] text-[9px] font-bold">RENTAL</span>
+                        </a>
+
+                        @auth
                             @can('manage-bengkel')
                                 <a href="{{ route('bengkel.create') }}"
                                    class="sidebar-item flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-[#6B7280] hover:text-[#111827] hover:bg-white/70 {{ request()->routeIs('bengkel.create', 'bengkel.edit') ? 'active' : '' }}">

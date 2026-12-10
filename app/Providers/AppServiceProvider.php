@@ -27,5 +27,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-users', fn (User $user) => $user->hasRole('admin'));
         Gate::policy(ArmadaKendaraan::class, ArmadaKendaraanPolicy::class);
         Gate::define('tambah-kendaraan', fn (User $user) => $user->hasRole('admin', 'manager', 'petugas'));
+        Gate::define('tambah-paket', fn (User $user) => $user->hasRole('admin'));
     }
 }
