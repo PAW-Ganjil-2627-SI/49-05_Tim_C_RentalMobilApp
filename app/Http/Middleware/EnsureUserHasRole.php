@@ -17,17 +17,14 @@ class EnsureUserHasRole
     {
         $user = $request->user();
 
-        // 1. Belum login? Arahkan ke halaman login
-        if (! $user) {
+        if (!$user) {
             return redirect()->route('login');
         }
 
-        // 2. Sudah login, tapi perannya tidak ada di daftar? Tolak dengan 403
-        if (! $user->hasRole(...$roles)) {
+        if (!$user->hasRole(...$roles)) {
             abort(403, 'Akses ditolak. Halaman ini khusus untuk Administrator.');
         }
 
-        // 3. Lolos: lanjut ke controller
         return $next($request);
     }
 }

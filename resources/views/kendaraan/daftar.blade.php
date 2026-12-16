@@ -126,7 +126,7 @@
                     <th class="py-3.5 px-3">NOMOR PLAT</th>
                     <th class="py-3.5 px-3">MERK</th>
                     <th class="py-3.5 px-3 text-center">TAHUN PEMBUATAN</th>
-                    <th class="py-3.5 px-3 text-center">TIPE TRANSMISI</th>
+                    <th class="py-3.5  px-3 text-center">TIPE TRANSMISI</th>
                     @auth
                         <th class="py-3.5 px-3 text-right">AKSI</th>
                     @endauth
