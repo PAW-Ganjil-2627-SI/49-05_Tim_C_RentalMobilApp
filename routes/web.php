@@ -69,7 +69,8 @@ Route::middleware('auth')->group(function () {
             ->name('bengkel.destroy');
     });
 });
-//  Modul Paket Rental (Naila) 
+
+//  Modul Paket Rental (Naila)
 Route::get('/paket', [PaketRentalController::class, 'index'])->name('paket.index');
 
 Route::middleware('auth')->group(function () {
@@ -90,4 +91,9 @@ Route::middleware('auth')->group(function () {
     // Hapus: hanya admin
     Route::delete('/paket/{paket}', [PaketRentalController::class, 'destroy'])
         ->middleware('role:admin')->can('delete', 'paket')->name('paket.destroy');
+});
+
+// Endpoint API publik (tanpa login) untuk tugas deploy Azure
+Route::get('/api/paket-rental', function () {
+    return \App\Models\DaftarPaketRental::all();
 });
