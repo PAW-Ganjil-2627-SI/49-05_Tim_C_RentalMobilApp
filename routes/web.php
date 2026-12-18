@@ -120,3 +120,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/paket/{paket}', [PaketRentalController::class, 'destroy'])
         ->middleware('role:admin')->can('delete', 'paket')->name('paket.destroy');
 });
+
+Route::get('/api/armada-kendaraan', function () {
+    return \App\Models\ArmadaKendaraan::all();
+});
