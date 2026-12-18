@@ -6,6 +6,7 @@ use App\Models\ArmadaKendaraan;
 use App\Models\User;
 use App\Policies\ArmadaKendaraanPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (isset($_SERVER['VERCEL']) || env('VERCEL')) {
+            URL::forceScheme('https');
+        }
+
         Gate::define('manage-bengkel', fn (User $user) => $user->hasRole('admin', 'manager'));
         Gate::define('manage-users', fn (User $user) => $user->hasRole('admin'));
         Gate::policy(ArmadaKendaraan::class, ArmadaKendaraanPolicy::class);
